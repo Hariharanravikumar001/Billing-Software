@@ -128,7 +128,7 @@ export const RegisterShopPage: React.FC = () => {
       // Clear any previous shop's saved device token before loading the newly registered owner
       setSavedAccount(null);
       await setSessionAndLoad(res.data.sessionToken);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       if (err instanceof ApiClientError) {
         const details = Array.isArray(err.payload.details)

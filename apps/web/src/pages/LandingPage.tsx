@@ -20,12 +20,16 @@ import {
   Warehouse,
 } from 'lucide-react';
 import { useI18n } from '../contexts/I18nContext';
-import { Badge, Button, Card } from '../components/ui';
+import { useAuth } from '../contexts/AuthContext';
+import { Badge, Card } from '../components/ui';
 
 const GITHUB_URL = 'https://github.com/Hariharanravikumar001/Billing-Software';
+const btnPrimary = 'inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700';
+const btnSecondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50';
 
 export const LandingPage: React.FC = () => {
   const { lang, setLang } = useI18n();
+  const { user } = useAuth();
   const isTa = lang === 'ta';
 
   const features = [
@@ -106,7 +110,7 @@ export const LandingPage: React.FC = () => {
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
-          <Link to="/welcome" className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-700 text-xs font-extrabold text-white shadow-sm">
               POS
             </div>
@@ -133,16 +137,20 @@ export const LandingPage: React.FC = () => {
               <Globe className="h-3.5 w-3.5" />
               {isTa ? 'English' : 'தமிழ்'}
             </button>
-            <Link to="/login">
-              <Button variant="secondary" className="px-3 py-1.5 text-xs md:text-sm">
-                {isTa ? 'உள்நுழை' : 'Sign In'}
-              </Button>
-            </Link>
-            <Link to="/register" className="hidden sm:inline-flex">
-              <Button className="px-3.5 py-1.5 text-xs md:text-sm">
-                {isTa ? 'இலவசமாகத் தொடங்கு' : 'Start Free'}
-              </Button>
-            </Link>
+            {user ? (
+              <Link to="/dashboard" className={btnPrimary}>
+                {isTa ? 'முகப்புக்குச் செல்' : 'Go to Dashboard'}
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" className={`${btnSecondary} px-3 py-1.5 text-xs md:text-sm`}>
+                  {isTa ? 'உள்நுழை' : 'Sign In'}
+                </Link>
+                <Link to="/register" className={`${btnPrimary} hidden px-3.5 py-1.5 text-xs sm:inline-flex md:text-sm`}>
+                  {isTa ? 'இலவசமாகத் தொடங்கு' : 'Start Free'}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -167,17 +175,13 @@ export const LandingPage: React.FC = () => {
                 : 'Built for Indian supermarkets, grocery shops, and retail stores. Multilingual Tamil/English billing, offline-only Khata & customer advances, FEFO inventory, GST reports, online ordering, and AI intelligence.'}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/register">
-                <Button className="px-5 py-3 text-sm font-semibold shadow-sm">
-                  {isTa ? 'இலவச கடை கணக்கு உருவாக்கு' : 'Register Free Shop'}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <Link to={user ? '/dashboard' : '/register'} className={`${btnPrimary} px-5 py-3 font-semibold shadow-sm`}>
+                {user ? (isTa ? 'முகப்புக்குச் செல்' : 'Open Dashboard') : (isTa ? 'இலவச கடை கணக்கு உருவாக்கு' : 'Register Free Shop')}
+                <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/download">
-                <Button variant="secondary" className="px-5 py-3 text-sm font-semibold">
-                  <Download className="h-4 w-4" />
-                  {isTa ? 'Win / Mac / Android பதிவிறக்கம்' : 'Download Win / Mac / Android'}
-                </Button>
+              <Link to="/download" className={`${btnSecondary} px-5 py-3 font-semibold`}>
+                <Download className="h-4 w-4" />
+                {isTa ? 'Win / Mac / Android பதிவிறக்கம்' : 'Download Win / Mac / Android'}
               </Link>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-medium text-slate-600">
@@ -284,16 +288,18 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/register">
-              <Button className="bg-white text-indigo-800 hover:bg-indigo-50">
-                {isTa ? 'கடை பதிவு செய்' : 'Create Free Account'}
-              </Button>
+            <Link
+              to={user ? '/dashboard' : '/register'}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-50"
+            >
+              {user ? (isTa ? 'முகப்புக்குச் செல்' : 'Open Dashboard') : (isTa ? 'கடை பதிவு செய்' : 'Create Free Account')}
             </Link>
-            <Link to="/download">
-              <Button variant="secondary" className="border-indigo-300 bg-indigo-600 text-white hover:bg-indigo-500">
-                <Download className="h-4 w-4" />
-                {isTa ? 'பதிவிறக்கப் பக்கம்' : 'Downloads'}
-              </Button>
+            <Link
+              to="/download"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-300 bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+            >
+              <Download className="h-4 w-4" />
+              {isTa ? 'பதிவிறக்கப் பக்கம்' : 'Downloads'}
             </Link>
           </div>
         </Card>

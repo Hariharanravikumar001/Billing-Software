@@ -11,11 +11,13 @@ import {
   Terminal,
 } from 'lucide-react';
 import { useI18n } from '../contexts/I18nContext';
-import { Alert, Badge, Button, Card } from '../components/ui';
+import { Alert, Badge, Card } from '../components/ui';
 
 const GITHUB_REPO = 'https://github.com/Hariharanravikumar001/Billing-Software';
 const RELEASES_URL = `${GITHUB_REPO}/releases`;
 const ACTIONS_URL = `${GITHUB_REPO}/actions/workflows/build-apps.yml`;
+const btnPrimary = 'inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700';
+const btnSecondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50';
 
 export const DownloadPage: React.FC = () => {
   const { lang, setLang } = useI18n();
@@ -27,7 +29,7 @@ export const DownloadPage: React.FC = () => {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
           <div className="flex items-center gap-3">
-            <Link to="/welcome" className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline">
+            <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline">
               <ArrowLeft className="h-4 w-4" />
               Smart Retail OS
             </Link>
@@ -41,9 +43,7 @@ export const DownloadPage: React.FC = () => {
               <Globe className="h-3.5 w-3.5" />
               {isTa ? 'English' : 'தமிழ்'}
             </button>
-            <Link to="/login">
-              <Button variant="secondary" className="px-3 py-1.5 text-xs">{isTa ? 'உள்நுழை' : 'Sign In'}</Button>
-            </Link>
+            <Link to="/login" className={`${btnSecondary} px-3 py-1.5 text-xs`}>{isTa ? 'உள்நுழை' : 'Sign In'}</Link>
           </div>
         </div>
       </header>
@@ -89,8 +89,8 @@ export const DownloadPage: React.FC = () => {
               </ul>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link to="/register"><Button>{isTa ? 'கடை பதிவு செய்' : 'Launch & Register Shop'}</Button></Link>
-              <Link to="/login"><Button variant="secondary">{isTa ? 'உள்நுழை' : 'Open Login'}</Button></Link>
+              <Link to="/register" className={btnPrimary}>{isTa ? 'கடை பதிவு செய்' : 'Launch & Register Shop'}</Link>
+              <Link to="/login" className={btnSecondary}>{isTa ? 'உள்நுழை' : 'Open Login'}</Link>
             </div>
           </Card>
 
@@ -116,11 +116,11 @@ npx eas-cli build --platform android --profile preview`}
               <p className="text-[11px] text-slate-500">For Google Play Store `.aab`, replace `preview` with `production`.</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={RELEASES_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><ExternalLink className="h-4 w-4" /> GitHub Releases (.apk)</Button>
+              <a href={RELEASES_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <ExternalLink className="h-4 w-4" /> GitHub Releases (.apk)
               </a>
-              <a href={ACTIONS_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><Terminal className="h-4 w-4" /> Run Cloud Build</Button>
+              <a href={ACTIONS_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <Terminal className="h-4 w-4" /> Run Cloud Build
               </a>
             </div>
           </Card>
@@ -145,11 +145,11 @@ npm run dist:win`}
               </pre>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={RELEASES_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><ExternalLink className="h-4 w-4" /> GitHub Releases (.exe)</Button>
+              <a href={RELEASES_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <ExternalLink className="h-4 w-4" /> GitHub Releases (.exe)
               </a>
-              <a href={ACTIONS_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><Terminal className="h-4 w-4" /> Build on Actions</Button>
+              <a href={ACTIONS_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <Terminal className="h-4 w-4" /> Build on Actions
               </a>
             </div>
           </Card>
@@ -174,11 +174,11 @@ npm run dist:mac`}
               </pre>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={RELEASES_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><ExternalLink className="h-4 w-4" /> GitHub Releases (.dmg)</Button>
+              <a href={RELEASES_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <ExternalLink className="h-4 w-4" /> GitHub Releases (.dmg)
               </a>
-              <a href={ACTIONS_URL} target="_blank" rel="noreferrer">
-                <Button variant="secondary"><Terminal className="h-4 w-4" /> Build on Actions</Button>
+              <a href={ACTIONS_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <Terminal className="h-4 w-4" /> Build on Actions
               </a>
             </div>
           </Card>
@@ -191,8 +191,8 @@ npm run dist:mac`}
               All Windows, macOS, and Android builds are produced from <code>.github/workflows/build-apps.yml</code>.
             </p>
           </div>
-          <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
-            <Button variant="secondary"><ExternalLink className="h-4 w-4" /> View GitHub Repository</Button>
+          <a href={GITHUB_REPO} target="_blank" rel="noreferrer" className={btnSecondary}>
+            <ExternalLink className="h-4 w-4" /> View GitHub Repository
           </a>
         </Card>
       </main>

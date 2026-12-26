@@ -6,6 +6,7 @@ on:
 jobs:
   desktop-build:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -38,18 +39,32 @@ jobs:
 
   android-apk:
     runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check EXPO_TOKEN Secret
+        id: check_token
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then
+            echo "has_token=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_token=false" >> $GITHUB_OUTPUT
+            echo "::notice::EXPO_TOKEN secret is not configured. Add EXPO_TOKEN in repo Settings -> Secrets -> Actions to build the Android APK automatically."
+          fi
       - uses: expo/expo-github-action@v8
+        if: steps.check_token.outputs.has_token == 'true'
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Install Mobile Dependencies
+        if: steps.check_token.outputs.has_token == 'true'
         working-directory: apps/mobile
         run: npm install
       - name: Build Downloadable Android APK (Preview)
+        if: steps.check_token.outputs.has_token == 'true'
         working-directory: apps/mobile
         run: eas build --platform android --profile preview --non-interactive

@@ -42,7 +42,7 @@ export const Layout: React.FC = () => {
   }
 
   const navItems = [
-    { to: '/', label: t.nav.dashboard, icon: LayoutDashboard, show: true },
+    { to: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard, show: true },
     { to: '/pos', label: t.nav.pos, icon: ReceiptText, show: hasPermission('pos.access') },
     { to: '/sales', label: lang === 'ta' ? 'விற்பனை & திரும்பப்பெறல்' : 'Sales & Returns', icon: FileSpreadsheet, show: hasPermission('sales.view') },
     { to: '/orders', label: lang === 'ta' ? 'ஆன்லைன் ஆர்டர்கள்' : 'Online Orders', icon: Store, show: hasPermission('sales.view') },
@@ -89,7 +89,7 @@ export const Layout: React.FC = () => {
                 <NavLink
                   key={to}
                   to={to}
-                  end={to === '/'}
+                  end={to === '/dashboard'}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -142,7 +142,7 @@ export const Layout: React.FC = () => {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}
+              end={to === '/dashboard'}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'

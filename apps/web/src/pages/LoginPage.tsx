@@ -29,7 +29,7 @@ export const LoginPage: React.FC = () => {
         body: { identifier, password },
       });
       await setSessionAndLoad(res.data.sessionToken);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Unable to sign in');
     } finally {
@@ -49,7 +49,7 @@ export const LoginPage: React.FC = () => {
         body: { employeeCode: savedAccount.employeeCode, pin },
       });
       await setSessionAndLoad(res.data.sessionToken);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       setPin('');
       setError(err instanceof ApiClientError ? err.message : 'PIN unlock failed');
@@ -203,7 +203,7 @@ export const LoginPage: React.FC = () => {
                 </Link>
               </p>
               <div className="mt-3 flex items-center justify-center gap-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                <Link to="/welcome" className="hover:text-indigo-700 hover:underline">Product Overview</Link>
+                <Link to="/" className="hover:text-indigo-700 hover:underline">Product Overview</Link>
                 <Link to="/download" className="hover:text-indigo-700 hover:underline">Download Win / Mac / Android</Link>
               </div>
             </>
