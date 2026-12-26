@@ -1,0 +1,55 @@
+name: Build Windows, macOS & Android Installers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  desktop-build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build Shared & Web Admin Renderer
+        run: |
+          npm install
+          npm run build:shared
+          npm run build:web
+      - name: Stage Web Renderer into Desktop Shell
+        shell: bash
+        run: |
+          rm -rf apps/desktop/renderer
+          cp -r apps/web/dist apps/desktop/renderer
+      - name: Build & Package Desktop Installer
+        working-directory: apps/desktop
+        run: |
+          npm install
+          npm run build
+          npx electron-builder --publish never
+      - name: Upload Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartRetailOS-${{ matrix.os }}
+          path: apps/desktop/release/*
+
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install Mobile Dependencies
+        working-directory: apps/mobile
+        run: npm install
+      - name: Build Downloadable Android APK (Preview)
+        working-directory: apps/mobile
+        run: eas build --platform android --profile preview --non-interactive

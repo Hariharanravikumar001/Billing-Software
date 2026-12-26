@@ -1,0 +1,13 @@
+# Known Limitations & Honest Gaps
+
+1. **Catalyst Data Store Transactions:** ZCQL does not provide multi-table ACID transactions (`BEGIN`/`COMMIT`). POS checkout uses pre-flight availability validation across all lines before mutating stock/batches, plus idempotency keys and immutable ledgers; `register-shop` sequential inserts need compensating cleanup if a mid-bootstrap write fails.
+2. **Catalyst Live Limits (Verified):** Max 2 unique `varchar` columns per table; ZCQL max 300 rows & 30 columns per `SELECT`. Large tenant catalogs (>300 products) require cursor/offset pagination or Catalyst Search integration.
+3. **External AI/Speech/OCR Providers:** `ShopGPT` and `AI Invoice Scanner` currently use deterministic multilingual intent classification and regex draft extraction so the platform works offline/without leaking keys. Connect server-side LLM/STT/OCR provider credentials for open-ended speech/vision extraction.
+4. **Native Installers & External Credentials:**
+   - **Zoho Books / Inventory / CRM / Analytics / Desk & WhatsApp:** Configuration & live `preview-sync` payload generation are working, but live external sync requires real Zoho OAuth 2.0 credentials (Client ID/Secret/Refresh Token) and WhatsApp Business API tokens in server environment variables. Status badges honestly display `OAuth/Token Pending`.
+   - **Windows `.exe` & macOS `.dmg`:** Electron shell (`apps/desktop/src/main.ts`, `preload.ts`), `electron-builder.yml`, and `.github/workflows/build-apps.yml` are ready and typechecked; compiling signed binaries requires running `npm install && npm run dist:win` (Windows) or `npm run dist:mac` (macOS) / GitHub Actions.
+   - **Android Play Store `.aab`:** Expo `app.json` and `eas.json` are configured; building & publishing requires an Expo account, Android signing keystore, and Google Play Console developer account.
+   - **USB/Network Hardware:** ESC/POS thermal printers, serial weighing scales, and cash drawers cannot be physically exercised in a headless workspace.
+5. **Paid SaaS Checkout:** Intentionally disabled during free launch. Webhook verification is implemented (`HMAC-SHA256` with `timingSafeEqual` + rejected-ID namespacing).
+6. **Live Security / Load Tools:** Automated Supertest security/RBAC/isolation tests passed; external DAST (`OWASP ZAP`), `Lighthouse`, and multi-register load tests should be executed against a dedicated staging deployment before Production traffic.
+7. **Live Dev Dependency Advisories:** `npm audit` reported 7 upstream transitive advisories in build/dev dependencies (not force-upgraded to avoid breaking `zcatalyst-sdk-node` / `vite`).

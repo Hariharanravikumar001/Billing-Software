@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "81697000000222001",
+      "name": "BillingSoftware",
+      "domain": {
+        "id": "50049457139",
+        "name": "billingsoftware-60091650180.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60091650180",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

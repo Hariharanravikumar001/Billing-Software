@@ -1,0 +1,12 @@
+{
+  "command": "node dist/server.js",
+  "buildPath": ".",
+  "stack": "node22",
+  "env_variables": {
+    "NODE_ENV": "production",
+    "DATA_STORE_MODE": "catalyst",
+    "ALLOWED_ORIGINS": "https://billingsoftware-60091650180.development.catalystserverless.in,http://localhost:5173"
+  },
+  "memory": 512,
+  "scripts": {}
+}

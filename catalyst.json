@@ -1,0 +1,11 @@
+{
+  "appsail": [
+    {
+      "source": "apps/api/deploy",
+      "name": "retail-api"
+    }
+  ],
+  "client": {
+    "source": "apps/web/dist"
+  }
+}

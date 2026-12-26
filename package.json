@@ -1,0 +1,24 @@
+{
+  "name": "smart-retail-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-Powered Multilingual Retail Management & Supermarket POS Ecosystem on Zoho Catalyst",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @retail/shared && npm run build -w @retail/api && npm run build -w @retail/web",
+    "build:shared": "npm run build -w @retail/shared",
+    "build:api": "npm run build -w @retail/api",
+    "build:web": "npm run build -w @retail/web",
+    "test": "npm run test -w @retail/api",
+    "dev:api": "npm run dev -w @retail/api",
+    "dev:web": "npm run dev -w @retail/web",
+    "typecheck": "npm run typecheck -w @retail/shared && npm run typecheck -w @retail/api && npm run typecheck -w @retail/web"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
