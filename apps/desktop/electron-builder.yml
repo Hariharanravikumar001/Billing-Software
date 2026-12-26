@@ -7,9 +7,10 @@ files:
   - renderer/**/*
   - package.json
 win:
+  signAndEditExecutable: false
   target:
-    - nsis
     - portable
+    - zip
   artifactName: SmartRetailOS-Setup-${version}.${ext}
 mac:
   target:
