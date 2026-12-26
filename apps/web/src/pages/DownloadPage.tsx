@@ -105,7 +105,7 @@ export const DownloadPage: React.FC = () => {
               </div>
               <h2 className="text-xl font-bold text-slate-900">Android Mobile App</h2>
               <p className="text-sm text-slate-600">
-                Expo React Native Android shell (`apps/mobile`, SDK 52, package <code>com.smartretailos.app</code>) with hardware back button & offline retry screen.
+                Expo React Native Android shell (<code>apps/mobile</code>, SDK 52, package <code>com.smartretailos.app</code>) with hardware back button &amp; offline retry screen.
               </p>
               <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] text-emerald-300">
 {`cd apps/mobile
@@ -113,7 +113,7 @@ npm install
 npx eas-cli login
 npx eas-cli build --platform android --profile preview`}
               </pre>
-              <p className="text-[11px] text-slate-500">For Google Play Store `.aab`, replace `preview` with `production`.</p>
+              <p className="text-[11px] text-slate-500">For Google Play Store <code>.aab</code>, replace <code>preview</code> with <code>production</code>.</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <a href={RELEASES_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
@@ -136,7 +136,7 @@ npx eas-cli build --platform android --profile preview`}
               </div>
               <h2 className="text-xl font-bold text-slate-900">Windows Desktop POS</h2>
               <p className="text-sm text-slate-600">
-                Electron desktop shell (`apps/desktop`) with NSIS installer & portable targets, barcode parser, ESC/POS thermal receipt printer helper, and auto-logout when uninstalled.
+                Electron desktop shell (<code>apps/desktop</code>) with NSIS installer &amp; portable targets, barcode parser, ESC/POS thermal receipt printer helper, and auto-logout when uninstalled.
               </p>
               <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] text-sky-300">
 {`cd apps/desktop
@@ -165,7 +165,7 @@ npm run dist:win`}
               </div>
               <h2 className="text-xl font-bold text-slate-900">macOS Desktop POS</h2>
               <p className="text-sm text-slate-600">
-                Apple Silicon & Intel Electron build (`apps/desktop`) with native `Cmd+P` receipt printing, reload shortcuts, single-instance lock, and offline fallback screen.
+                Apple Silicon &amp; Intel Electron build (<code>apps/desktop</code>) with native <code>Cmd+P</code> receipt printing, reload shortcuts, single-instance lock, and offline fallback screen.
               </p>
               <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] text-slate-200">
 {`cd apps/desktop

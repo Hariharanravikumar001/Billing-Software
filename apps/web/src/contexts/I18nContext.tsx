@@ -28,7 +28,16 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // ignore storage errors
     }
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+    }
   };
+
+  React.useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
+  }, [lang]);
 
   return <I18nContext.Provider value={{ lang, setLang, t: TRANSLATIONS[lang] }}>{children}</I18nContext.Provider>;
 };

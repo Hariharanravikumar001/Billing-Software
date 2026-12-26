@@ -162,7 +162,7 @@ export const LandingPage: React.FC = () => {
             <Badge tone="indigo">
               {isTa ? 'Zoho Catalyst கிளவுட் · இலவச அறிமுகம்' : 'Powered by Zoho Catalyst · Free Launch'}
             </Badge>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            <h1 className={`text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl ${isTa ? 'leading-[1.35]' : 'leading-tight'}`}>
               {isTa ? (
                 <>உங்கள் கடைக்கு தேவையான <span className="text-indigo-700">முழுமையான POS & வணிக இயங்குதளம்</span></>
               ) : (

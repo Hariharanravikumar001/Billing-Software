@@ -21,7 +21,8 @@ interface SettingItem {
 }
 
 export const SettingsPage: React.FC = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const isTa = lang === 'ta';
   const [profile, setProfile] = useState<TenantProfile | null>(null);
   const [settings, setSettings] = useState<SettingItem[]>([]);
   const [invoicePrefix, setInvoicePrefix] = useState('INV');
@@ -97,10 +98,12 @@ export const SettingsPage: React.FC = () => {
 
       {profile && (
         <Card className="p-5">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">Edit Shop Profile & Receipt Settings</h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-900">
+            {isTa ? 'கடை சுயவிவரம் & ரசீது அமைப்புகள்' : 'Edit Shop Profile & Receipt Settings'}
+          </h2>
           <form onSubmit={(e) => void saveProfile(e)} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Input label="Shop Name" value={profile.shop_name} onChange={(e) => setProfile({ ...profile, shop_name: e.target.value })} required />
-            <Select label="Default Language" value={profile.default_language} onChange={(e) => setProfile({ ...profile, default_language: e.target.value })}>
+            <Input label={isTa ? 'கடையின் பெயர்' : 'Shop Name'} value={profile.shop_name} onChange={(e) => setProfile({ ...profile, shop_name: e.target.value })} required />
+            <Select label={isTa ? 'இயல்புநிலை மொழி' : 'Default Language'} value={profile.default_language} onChange={(e) => setProfile({ ...profile, default_language: e.target.value })}>
               <option value="ta">தமிழ் (Tamil)</option>
               <option value="en">English</option>
               <option value="hi">हिन्दी (Hindi)</option>
@@ -109,16 +112,16 @@ export const SettingsPage: React.FC = () => {
               <option value="kn">ಕನ್ನಡ (Kannada)</option>
             </Select>
             <div className="md:col-span-2">
-              <Input label="Address" value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} required />
+              <Input label={isTa ? 'முகவரி' : 'Address'} value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} required />
             </div>
-            <Input label="City" value={profile.city ?? ''} onChange={(e) => setProfile({ ...profile, city: e.target.value })} />
-            <Input label="District" value={profile.district} onChange={(e) => setProfile({ ...profile, district: e.target.value })} required />
-            <Input label="State" value={profile.state} onChange={(e) => setProfile({ ...profile, state: e.target.value })} required />
-            <Input label="PIN Code" value={profile.pincode} onChange={(e) => setProfile({ ...profile, pincode: e.target.value })} required />
-            <Input label="Invoice Prefix" value={invoicePrefix} onChange={(e) => setInvoicePrefix(e.target.value.toUpperCase())} />
-            <Input label="Receipt Footer Message" value={receiptFooter} onChange={(e) => setReceiptFooter(e.target.value)} />
+            <Input label={isTa ? 'நகரம்' : 'City'} value={profile.city ?? ''} onChange={(e) => setProfile({ ...profile, city: e.target.value })} />
+            <Input label={isTa ? 'மாவட்டம்' : 'District'} value={profile.district} onChange={(e) => setProfile({ ...profile, district: e.target.value })} required />
+            <Input label={isTa ? 'மாநிலம்' : 'State'} value={profile.state} onChange={(e) => setProfile({ ...profile, state: e.target.value })} required />
+            <Input label={isTa ? 'அஞ்சல் குறியீடு' : 'PIN Code'} value={profile.pincode} onChange={(e) => setProfile({ ...profile, pincode: e.target.value })} required />
+            <Input label={isTa ? 'பில் எண் முன்னொட்டு' : 'Invoice Prefix'} value={invoicePrefix} onChange={(e) => setInvoicePrefix(e.target.value.toUpperCase())} />
+            <Input label={isTa ? 'ரசீது அடிக்குறிப்பு' : 'Receipt Footer Message'} value={receiptFooter} onChange={(e) => setReceiptFooter(e.target.value)} />
             <div className="md:col-span-2">
-              <Input label="Return Policy" value={returnPolicy} onChange={(e) => setReturnPolicy(e.target.value)} />
+              <Input label={isTa ? 'திரும்பப் பெறும் கொள்கை' : 'Return Policy'} value={returnPolicy} onChange={(e) => setReturnPolicy(e.target.value)} />
             </div>
             <div className="md:col-span-2">
               <Button type="submit">{t.common.save}</Button>
