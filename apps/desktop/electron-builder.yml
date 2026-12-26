@@ -2,19 +2,31 @@ appId: com.smartretailos.pos
 productName: Smart Retail OS
 directories:
   output: release
+  buildResources: build
 files:
   - dist/**/*
   - renderer/**/*
   - package.json
 win:
   signAndEditExecutable: false
+  icon: build/icon.png
   target:
     - portable
     - zip
-  artifactName: SmartRetailOS-Setup-${version}.${ext}
+  artifactName: SmartRetailOS-Windows-x64.${ext}
 mac:
+  icon: build/icon.png
   target:
     - dmg
     - zip
   category: public.app-category.business
-  artifactName: SmartRetailOS-${version}-${arch}.${ext}
+  artifactName: SmartRetailOS-macOS-${arch}.${ext}
+linux:
+  icon: build/icon.png
+  category: Office
+  maintainer: Smart Retail OS
+  synopsis: AI-Powered Multilingual Retail Management & Supermarket POS
+  target:
+    - AppImage
+    - deb
+  artifactName: SmartRetailOS-Linux-x64.${ext}

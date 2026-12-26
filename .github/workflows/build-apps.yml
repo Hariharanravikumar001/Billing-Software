@@ -1,14 +1,32 @@
-name: Build Windows, macOS & Android Installers
+name: Build Windows, macOS, Linux & Android Releases
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   desktop-build:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        include:
+          - os: windows-latest
+            platform: win
+            archFlags: --x64
+            label: Windows
+          - os: macos-latest
+            platform: mac
+            archFlags: --arm64 --x64
+            label: macOS
+          - os: ubuntu-latest
+            platform: linux
+            archFlags: --x64
+            label: Linux
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -25,17 +43,58 @@ jobs:
         run: |
           rm -rf apps/desktop/renderer
           cp -r apps/web/dist apps/desktop/renderer
-      - name: Build & Package Desktop Installer
+      - name: Build & Package ${{ matrix.label }} Installer
         working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           npm install
           npm run build
-          npx electron-builder --publish never
-      - name: Upload Installer Artifact
+          npx electron-builder --${{ matrix.platform }} ${{ matrix.archFlags }} --publish never
+      - name: Upload ${{ matrix.label }} Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SmartRetailOS-${{ matrix.os }}
-          path: apps/desktop/release/*
+          name: SmartRetailOS-${{ matrix.label }}
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+          if-no-files-found: warn
+
+  publish-release:
+    needs: desktop-build
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-artifacts
+          merge-multiple: true
+      - name: List Files to Release
+        run: ls -lh dist-artifacts || true
+      - name: Publish GitHub Release (latest direct downloads)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v0.1.0' }}
+          name: Smart Retail OS ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v0.1.0' }}
+          make_latest: 'true'
+          body: |
+            ## Smart Retail OS — Direct Desktop Installers
+            - **Windows:** `SmartRetailOS-Windows-x64.exe` (portable) or `.zip`
+            - **macOS:** `SmartRetailOS-macOS-arm64.dmg` / `SmartRetailOS-macOS-x64.dmg`
+            - **Linux:** `SmartRetailOS-Linux-x64.AppImage` or `SmartRetailOS-Linux-x64.deb`
+            - **Auto-updates:** Desktop & Android shells connect to the live Zoho Catalyst cloud app, so feature and bug-fix updates roll out automatically on next reload.
+          files: |
+            dist-artifacts/*.exe
+            dist-artifacts/*.zip
+            dist-artifacts/*.dmg
+            dist-artifacts/*.AppImage
+            dist-artifacts/*.deb
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   android-apk:
     runs-on: ubuntu-latest
