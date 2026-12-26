@@ -23,7 +23,6 @@ import { useI18n } from '../contexts/I18nContext';
 import { useAuth } from '../contexts/AuthContext';
 import { Badge, Card } from '../components/ui';
 
-const GITHUB_URL = 'https://github.com/Hariharanravikumar001/Billing-Software';
 const btnPrimary = 'inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700';
 const btnSecondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50';
 
@@ -125,7 +124,6 @@ export const LandingPage: React.FC = () => {
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
             <a href="#features" className="hover:text-indigo-700">{isTa ? 'வசதிகள்' : 'Features'}</a>
             <Link to="/download" className="hover:text-indigo-700">{isTa ? 'பதிவிறக்கம்' : 'Download'}</Link>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-indigo-700">GitHub</a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -313,7 +311,6 @@ export const LandingPage: React.FC = () => {
             <Link to="/download" className="hover:text-indigo-700">Download Apps</Link>
             <Link to="/login" className="hover:text-indigo-700">Sign In</Link>
             <Link to="/register" className="hover:text-indigo-700">Register Shop</Link>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-indigo-700">GitHub</a>
           </div>
         </div>
       </footer>
