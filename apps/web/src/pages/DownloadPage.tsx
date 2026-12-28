@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import QRCode from 'qrcode';
 import {
   Apple,
   ArrowUpRight,
@@ -81,7 +82,21 @@ export const DownloadPage: React.FC = () => {
   );
 
   const qrTargetUrl = RELEASE_CONFIG.playStoreUrl || RELEASE_CONFIG.webAppUrl;
-  const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=${encodeURIComponent(qrTargetUrl)}`;
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(qrTargetUrl, { width: 240, margin: 2, color: { dark: '#0f172a', light: '#ffffff' } })
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (active) setQrDataUrl('');
+      });
+    return () => {
+      active = false;
+    };
+  }, [qrTargetUrl]);
 
   const hasPlayStore = Boolean(RELEASE_CONFIG.playStoreUrl);
 
@@ -478,11 +493,17 @@ export const DownloadPage: React.FC = () => {
         maxWidth="max-w-xs"
       >
         <div className="flex flex-col items-center space-y-3 text-center">
-          <img
-            src={qrImgUrl}
-            alt="QR Code for Smart Retail OS Mobile"
-            className="h-56 w-56 rounded-xl border border-slate-200 bg-white p-2"
-          />
+          {qrDataUrl ? (
+            <img
+              src={qrDataUrl}
+              alt="QR Code for Smart Retail OS Mobile"
+              className="h-56 w-56 rounded-xl border border-slate-200 bg-white p-2"
+            />
+          ) : (
+            <div className="flex h-56 w-56 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500">
+              Generating QR code...
+            </div>
+          )}
           <p className="text-xs text-slate-600">
             {hasPlayStore
               ? 'Scan with your Android camera to install from Google Play.'

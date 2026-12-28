@@ -23,10 +23,13 @@ mac:
   artifactName: SmartRetailOS-macOS-${arch}.${ext}
 linux:
   icon: build/icon.png
+  executableName: smart-retail-os
   category: Office
-  maintainer: Smart Retail OS
+  maintainer: Smart Retail OS <support@smartretailos.in>
   synopsis: AI-Powered Multilingual Retail Management & Supermarket POS
   target:
     - AppImage
     - deb
   artifactName: SmartRetailOS-Linux-x64.${ext}
+deb:
+  packageName: smart-retail-os

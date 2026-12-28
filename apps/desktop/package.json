@@ -2,8 +2,12 @@
   "name": "@retail/desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "Smart Retail OS Desktop POS (Windows & macOS Electron Shell)",
-  "author": "Smart Retail OS",
+  "description": "Smart Retail OS Desktop POS (Windows, macOS & Linux Electron Shell)",
+  "author": {
+    "name": "Smart Retail OS",
+    "email": "support@smartretailos.in"
+  },
+  "homepage": "https://billingsoftware-60091650180.development.catalystserverless.in/app/index.html",
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
